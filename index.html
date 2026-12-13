@@ -19,16 +19,14 @@
       justify-content: center;
       font-family: 'Quicksand', sans-serif;
       padding: 16px;
-      /* New Theme: Soft Lavender & Sky-Blue Gingham/Grid with Sparkles */
       background-color: #eef2ff;
       background-image:
         linear-gradient(90deg, rgba(165, 180, 252, 0.22) 50%, transparent 50%),
         linear-gradient(rgba(165, 180, 252, 0.22) 50%, transparent 50%);
       background-size: 44px 44px;
-      overflow: hidden;
+      overflow-x: hidden;
     }
 
-    /* Floating subtle stars/hearts in background */
     .bg-deco {
       position: fixed;
       inset: 0;
@@ -41,7 +39,6 @@
       opacity: 0.45;
     }
 
-    /* Tap-to-Open Overlay so Song Plays Immediately */
     #start-screen {
       position: fixed;
       inset: 0;
@@ -68,18 +65,17 @@
       max-width: 340px;
     }
 
-    /* Main Card Container */
     .card {
       position: relative;
       width: 100%;
-      max-width: 680px;
-      min-height: 410px;
-      background: rgba(255, 255, 255, 0.92);
+      max-width: 760px;
+      min-height: 440px;
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(8px);
       border: 2.5px solid #c4b5fd;
       border-radius: 26px;
       box-shadow: 0 18px 40px rgba(76, 29, 149, 0.14);
-      padding: 26px 24px;
+      padding: 34px 26px 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -88,7 +84,6 @@
       z-index: 5;
     }
 
-    /* Music Toggle Pill */
     .music-pill {
       position: absolute;
       top: 14px;
@@ -103,11 +98,10 @@
       cursor: pointer;
     }
 
-    /* SLIDE 1: Scrapbook Split Layout (Exact structure as image 1) */
     .scrapbook-grid {
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 20px;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
       align-items: center;
       width: 100%;
       margin-top: 8px;
@@ -120,12 +114,13 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
+      min-height: 290px;
     }
 
     .starburst-bg {
       position: absolute;
-      width: 225px;
-      height: 225px;
+      width: 300px;
+      height: 300px;
       background: linear-gradient(135deg, #ddd6fe, #bae6fd);
       clip-path: polygon(50% 0%, 63% 24%, 90% 15%, 76% 41%, 100% 56%, 74% 68%, 85% 95%, 58% 80%, 42% 100%, 35% 74%, 8% 82%, 22% 56%, 0% 38%, 27% 31%, 20% 5%, 43% 21%);
       z-index: 1;
@@ -135,25 +130,28 @@
       position: relative;
       z-index: 3;
       font-family: 'Caveat', cursive;
-      font-size: 1.55rem;
+      font-size: 1.75rem;
+      font-weight: 700;
       color: #4c1d95;
-      transform: rotate(-14deg);
-      margin-bottom: 4px;
+      transform: rotate(-12deg);
+      margin-bottom: 6px;
       align-self: flex-start;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 2px 10px;
+      border-radius: 10px;
     }
 
     .couple-photo {
       position: relative;
       z-index: 2;
-      width: 145px;
-      height: 145px;
+      width: 225px;
+      height: 225px;
       border-radius: 50%;
       object-fit: cover;
-      border: 4px solid #ffffff;
-      box-shadow: 0 8px 20px rgba(91, 33, 182, 0.2);
+      border: 5px solid #ffffff;
+      box-shadow: 0 10px 24px rgba(91, 33, 182, 0.25);
     }
 
-    /* Taped Note Paper on Right */
     .note-paper {
       position: relative;
       background: #f5f3ff;
@@ -161,17 +159,18 @@
       border-radius: 12px;
       padding: 20px 18px;
       font-family: 'Caveat', cursive;
-      font-size: 1.18rem;
-      line-height: 1.32;
+      font-size: 1.22rem;
+      line-height: 1.35;
       color: #3b0764;
       box-shadow: 0 6px 16px rgba(91, 33, 182, 0.08);
+      text-align: left;
     }
 
     .tape {
       position: absolute;
       width: 58px;
       height: 18px;
-      background: rgba(147, 197, 253, 0.55);
+      background: rgba(147, 197, 253, 0.6);
       border-radius: 3px;
     }
     .tape.tl { top: -8px; left: -12px; transform: rotate(-32deg); }
@@ -179,7 +178,6 @@
     .tape.bl { bottom: -8px; left: -12px; transform: rotate(32deg); }
     .tape.br { bottom: -8px; right: -12px; transform: rotate(-32deg); }
 
-    /* SLIDES 2–10: Prompt Box + Cute Reaction + Pill Buttons */
     .prompt-box {
       background: #ede9fe;
       border: 1.8px solid #8b5cf6;
@@ -193,11 +191,12 @@
     }
 
     .reaction-img {
-      width: 165px;
-      height: 165px;
-      object-fit: contain;
+      width: 185px;
+      height: 185px;
+      object-fit: cover;
       border-radius: 18px;
       margin-bottom: 22px;
+      border: 2px solid #ddd6fe;
     }
 
     .btn-row {
@@ -245,12 +244,17 @@
       margin-bottom: 14px;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .scrapbook-grid {
         grid-template-columns: 1fr;
       }
-      .card {
-        min-height: 460px;
+      .couple-photo {
+        width: 195px;
+        height: 195px;
+      }
+      .starburst-bg {
+        width: 265px;
+        height: 265px;
       }
     }
   </style>
@@ -261,14 +265,12 @@
   <!-- Put your song file named song.mp3 in the same folder -->
   <audio id="bg-music" src="song.mp3" loop></audio>
 
-  <!-- Start Screen (triggers music cleanly on mobile & desktop) -->
   <div id="start-screen">
     <h1>I made something for you 💜</h1>
     <p>Turn your volume up a little and tap below to open it.</p>
     <button class="pill-btn primary" id="open-btn">Tap to Open 🎵</button>
   </div>
 
-  <!-- Main Interactive Card -->
   <div class="card" id="card">
     <button class="music-pill" id="music-toggle">🔊 Music On</button>
     <div id="slide-content" style="width: 100%;"></div>
@@ -282,100 +284,91 @@
 
     let currentSlide = 0;
 
-    // Exact 10-slide structure matching your screenshots
+    // Replace each image filename below with your own image files in the same folder
+    // (or paste your own direct image links)
     const slides = [
-      // Slide 1: Scrapbook Photo + Apology Letter
       {
         type: "letter",
-        photo: "photo.jpg", // Replace with your photo filename or link
+        photo: "fav.jpeg",
         letterText: `I'm really sorry. I know I hurt you, and I hate that I made you sad. You mean so much to me, and my days feel dull when you're upset with me. I've been thinking about what happened, and I understand where I went wrong. Your happiness matters more to me than being right. I promise to listen better, to be more careful with my words, and to make you smile more than I make you frown.<br><br>Please give me a chance to fix this. I'd do anything to see your smile again, even bribe you with momos.<br><strong>Forever yours 💜</strong>`,
         nextBtn: "Next ➔"
       },
-      // Slide 2
       {
         type: "choice",
         prompt: "I am Sorry",
-        image: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2x0bWJ4Y3h0bWJ4Y3h0bWJ4Y3h0bWJ4Y3h0bWJ4/JIX9t1j0Z1llCPnGY1/giphy.gif",
+        image: "slide1.jpeg",
         yesLabel: "Aww, okay",
         noLabel: "Not Accepted",
-        yesJumpTo: 9, // Forgiven -> Final Celebration
-        noJumpTo: 2   // Goes to "Pleaseeeeee"
+        yesJumpTo: 9,
+        noJumpTo: 2
       },
-      // Slide 3
       {
         type: "choice",
         prompt: "Pleaseeeeee",
-        image: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2x0bWJ4Y3h0bWJ4Y3h0bWJ4Y3h0bWJ4Y3h0bWJ4/3oriO0OEd9QIDdllqo/giphy.gif",
+        image: "slide2.jpeg",
         yesLabel: "Okay okay Fine",
         noLabel: "No",
-        yesJumpTo: 3, // Goes to "Are you sure?"
-        noJumpTo: 4   // Goes to "Flowers for you"
+        yesJumpTo: 3,
+        noJumpTo: 4
       },
-      // Slide 4
       {
         type: "choice",
         prompt: "Are you sure?",
-        image: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHg0bWJ4Y3h0bWJ4Y3h0bWJ4Y3h0bWJ4Y3h0bWJ4/MDJ9IbxxvDUQM/giphy.gif",
+        image: "slide3.jpeg",
         yesLabel: "Okay, forgiven",
         noLabel: "Yes, I'm sure",
-        yesJumpTo: 9, // Final celebration
-        noJumpTo: 4   // Goes to "Flowers for you"
+        yesJumpTo: 9,
+        noJumpTo: 4
       },
-      // Slide 5
       {
         type: "choice",
         prompt: "Flowers for you",
-        image: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNTh0bWJ4Y3h0bWJ4Y3h0bWJ4Y3h0bWJ4Y3h0bWJ4/l0MYt5jPR6QX5pnqM/giphy.gif",
+        image: "slide4.jpeg",
         yesLabel: "Aww, thankyou. forgiven",
         noLabel: "No",
         yesJumpTo: 9,
-        noJumpTo: 5   // Goes to "Momos?"
+        noJumpTo: 5
       },
-      // Slide 6
       {
         type: "choice",
         prompt: "Momos?",
-        image: "https://media.giphy.com/media/3oriO6qJiXajN0TyDu/giphy.gif",
+        image: "slide5.jpeg",
         yesLabel: "Okay!! Fine",
         noLabel: "NO",
         yesJumpTo: 9,
-        noJumpTo: 6   // Goes to "Wanna fight?"
+        noJumpTo: 6
       },
-      // Slide 7
       {
         type: "choice",
         prompt: "Wanna fight?",
-        image: "https://media.giphy.com/media/l4pTfx2qLszoacZRS/giphy.gif",
+        image: "slide6.jpeg",
         yesLabel: "Fine fine, forgiven",
         noLabel: "Yes, why not",
         yesJumpTo: 9,
-        noJumpTo: 7   // Goes to "No, I can't fight you"
+        noJumpTo: 7
       },
-      // Slide 8
       {
         type: "choice",
         prompt: "No, I can't fight you",
-        image: "https://media.giphy.com/media/OPU6wzx8JrHna/giphy.gif",
+        image: "slide7.jpeg",
         yesLabel: "Aww, I can't either, forgiven",
         noLabel: "Good because I'm still mad",
         yesJumpTo: 9,
-        noJumpTo: 8   // Goes to unclickable "No" slide
+        noJumpTo: 8
       },
-      // Slide 9: Unclickable / Runaway "No" Slide
       {
         type: "choice",
         prompt: "You can't click “No” now, try clicking if you want",
-        image: "https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif",
+        image: "slide8.jpeg",
         yesLabel: "Fine! forgiven",
         noLabel: "No",
         yesJumpTo: 9,
         runawayNo: true
       },
-      // Slide 10: Final Celebration Screen
       {
         type: "final",
         title: "Yayyyyy!! Thank you for forgiving 💜",
-        image: "https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif"
+        image: "final.jpeg"
       }
     ];
 
@@ -404,7 +397,7 @@
             <div class="photo-zone">
               <div class="fav-label">Favorite person 💫</div>
               <div class="starburst-bg"></div>
-              <img class="couple-photo" src="${s.photo}" onerror="this.src='https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif'" alt="Favorite person" />
+              <img class="couple-photo" src="${s.photo}" alt="Favorite person" />
             </div>
             <div class="note-paper">
               <span class="tape tl"></span>
@@ -414,7 +407,7 @@
               <div>${s.letterText}</div>
             </div>
           </div>
-          <div style="margin-top: 20px;">
+          <div style="margin-top: 22px;">
             <button class="pill-btn primary" id="letter-next">${s.nextBtn}</button>
           </div>
         `;
@@ -429,7 +422,7 @@
         slideContent.innerHTML = `
           <div style="display:flex; flex-direction:column; align-items:center;">
             <div class="prompt-box">${s.prompt}</div>
-            <img class="reaction-img" src="${s.image}" alt="Cute reaction" />
+            <img class="reaction-img" src="${s.image}" alt="Slide image" />
             <div class="btn-row">
               <button class="pill-btn primary" id="yes-btn">${s.yesLabel}</button>
               <button class="pill-btn" id="no-btn">${s.noLabel}</button>
@@ -472,7 +465,7 @@
         slideContent.innerHTML = `
           <div style="display:flex; flex-direction:column; align-items:center;">
             <div class="final-title">${s.title}</div>
-            <img class="reaction-img" src="${s.image}" alt="You are amazing" />
+            <img class="reaction-img" src="${s.image}" alt="Final image" />
             <button class="pill-btn" id="replay-btn">Replay ↺</button>
           </div>
         `;
